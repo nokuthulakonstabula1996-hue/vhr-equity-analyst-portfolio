@@ -1,0 +1,7 @@
+__pycache__/
+.ipynb_checkpoints/
+.Rhistory
+.RData
+.Rproj.user/
+.DS_Store
+~$*.xlsx

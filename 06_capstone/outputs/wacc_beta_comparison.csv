@@ -1,0 +1,3 @@
+Case,Beta,Cost_of_Equity,WACC,Simple_DCF_Value,Upside_vs_Price
+Assumed beta,0.98,0.1463,0.1245,42.8,-0.037
+Historical beta (R),0.54,0.1201,0.107,58.28,0.312
