@@ -12,21 +12,21 @@ Built during *The Expanded Equity Analyst Skillset* course (2026). Each folder u
 
 The market consensus on VHR is **Hold**. The scenario valuation model says **BUY**. **Which does the evidence support?**
 
-**Answer (capstone): lean BUY, moderate conviction.** The share trades about 13% below its blended target. Its historical beta (0.54) is far below the 0.98 used in the valuation, which suggests the cost of equity is overstated. Thin margins and above-peer debt keep conviction moderate. [Read the full case →](06_capstone/README.md)
+**Answer (capstone): lean BUY, moderate conviction.** The share trades about 13% below its blended target. Its historical beta (0.54) is far below the 0.98 used in the valuation, which suggests the cost of equity is overstated. Thin margins and above-peer debt keep conviction moderate. [Read the full case →](6%20Capstone/README.md)
 
-![Valuation football field](06_capstone/outputs/valuation_football_field.png)
+![Valuation football field](6%20Capstone/Outputs/ValuationFootballField.png)
 
 ## What's inside
 
 | Folder | Tool | What I did |
 |---|---|---|
-| [`01_excel`](01_excel) | Excel | Cleaned the peer financials and built a VHR pivot dashboard |
-| [`02_sql`](02_sql) | SQL (SQLite) | 15 queries: trends, peer ranking, stores, inventory, valuation, ESG (joins, CTEs, window functions) |
-| [`03_r`](03_r) | R / RStudio | Returns, volatility, drawdown, beta (formula and regression), CAPM cost of equity, rolling beta, ggplot2 charts |
-| [`04_python`](04_python) | Python | Parsed the press releases from HTML, tagged themes, calculated ratios and total shareholder return |
-| [`05_machine_learning`](05_machine_learning) | scikit-learn | Store revenue regression (R² 0.84) and a next-day price direction classifier |
-| [`06_capstone`](06_capstone) | Python | Valuation football field, WACC with historical beta, DCF sensitivity, investment memo |
-| [`data`](data) | | SQLite database and press release HTML |
+| [`1 Excel`](1%20Excel) | Excel | Cleaned the peer financials and built a VHR pivot dashboard |
+| [`2 SQL`](2%20SQL) | SQL (SQLite) | 15 queries: trends, peer ranking, stores, inventory, valuation, ESG (joins, CTEs, window functions) |
+| [`3 R`](3%20R) | R / RStudio | Returns, volatility, drawdown, beta (formula and regression), CAPM cost of equity, rolling beta, ggplot2 charts |
+| [`4 Python`](4%20Python) | Python | Parsed the press releases from HTML, tagged themes, calculated ratios and total shareholder return |
+| [`5 Machine Learning`](5%20Machine%20Learning) | scikit-learn | Store revenue regression (R² 0.84) and a next-day price direction classifier |
+| [`6 Capstone`](6%20Capstone) | Python | Valuation football field, WACC with historical beta, DCF sensitivity, investment memo |
+| [`Data`](Data) | | SQLite database and press release HTML |
 
 ## Key findings at a glance
 
@@ -44,11 +44,11 @@ The market consensus on VHR is **Hold**. The scenario valuation model says **BUY
 ```bash
 # Python (SQL runner, notebooks, capstone)
 pip install -r requirements.txt
-python 02_sql/run_queries.py
-python 06_capstone/capstone_analysis.py
-jupyter notebook            # then open 04_python/ and 05_machine_learning/
+python "2 SQL/RunQueries.py"
+python "6 Capstone/CapstoneAnalysis.py"
+jupyter notebook            # then open the "4 Python" and "5 Machine Learning" folders
 
-# R: open 03_r/vhr_returns_analysis.R in RStudio, set the working directory
+# R: open "3 R/VHRReturnsAnalysis.R" in RStudio, set the working directory
 # to that folder, and click Source
 ```
 

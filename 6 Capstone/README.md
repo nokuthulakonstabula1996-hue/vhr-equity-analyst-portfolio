@@ -20,7 +20,7 @@
 | Net debt / EBITDA | 1.6x | |
 | Cash conversion (CFO / net income) | 1.57x | |
 
-VHR is a **volume business**: low margins, high turnover, and steady growth. It converts profit into cash well, and free cash flow has been positive every year. Its ESG score has risen every year, from 69 to 77. Its news flow focuses on customer value and store operations, which is consistent with the strategy. *Sources: [02_sql](../02_sql), [04_python](../04_python).*
+VHR is a **volume business**: low margins, high turnover, and steady growth. It converts profit into cash well, and free cash flow has been positive every year. Its ESG score has risen every year, from 69 to 77. Its news flow focuses on customer value and store operations, which is consistent with the strategy. *Sources: [2 SQL](../2%20SQL), [4 Python](../4%20Python).*
 
 ## 2. Share price performance (R and Python)
 
@@ -28,11 +28,11 @@ VHR is a **volume business**: low margins, high turnover, and steady growth. It 
 - Volatility of **17.5%**, about the same as peers.
 - Historical **beta of 0.54**, against **0.98** assumed in the valuation model. The market explains only 12% of VHR's daily moves.
 
-*Sources: [03_r](../03_r), [04_python](../04_python).*
+*Sources: [3 R](../3%20R), [4 Python](../4%20Python).*
 
 ## 3. Valuation (capstone script)
 
-![Football field](outputs/valuation_football_field.png)
+![Football field](Outputs/ValuationFootballField.png)
 
 Four of the five valuation points sit above the share price. Only P/B (R29.12) is below, and book value is a weak guide for a high-ROE retailer. The bear case (R41.49) is only about 7% below the current price, while the bull case (R60.79) is 37% above. That is an **asymmetric risk/reward**.
 
@@ -43,14 +43,14 @@ Four of the five valuation points sit above the share price. Only P/B (R29.12) i
 | Assumed beta | 0.98 | 14.6% | 12.45% | R42.80 | -4% |
 | Historical beta | 0.54 | 12.0% | 10.70% | R58.28 | +31% |
 
-*The simple DCF is a single-stage check (FCFF × (1+g) / (WACC − g), less net debt) with g = 4%. It is deliberately basic and is not the course's full DCF.* The result is very sensitive to WACC (see [`outputs/dcf_sensitivity.csv`](outputs/dcf_sensitivity.csv)). Even a halfway beta assumption would put value above today's price.
+*The simple DCF is a single-stage check (FCFF × (1+g) / (WACC − g), less net debt) with g = 4%. It is deliberately basic and is not the course's full DCF.* The result is very sensitive to WACC (see [`Outputs/DCFSensitivity.csv`](Outputs/DCFSensitivity.csv)). Even a halfway beta assumption would put value above today's price.
 
 ## 4. Machine learning angle
 
 - A random forest explains **84% of store revenue differences**, mainly through store size. It flags 10 VHR stores earning 14% to 22% below expectation. These are questions for management, and possible upside if fixed.
 - A model that tried to predict next-day price direction **did worse than guessing**, so the case does not rely on timing.
 
-*Source: [05_machine_learning](../05_machine_learning).*
+*Source: [5 Machine Learning](../5%20Machine%20Learning).*
 
 ## 5. Risks to the view
 
@@ -68,7 +68,7 @@ The evidence supports the **model's BUY more than the consensus Hold**, but only
 ### How to reproduce
 
 ```bash
-python 06_capstone/capstone_analysis.py
+python "6 Capstone/CapstoneAnalysis.py"
 ```
 
-Outputs: `outputs/valuation_football_field.png`, `outputs/wacc_beta_comparison.csv`, `outputs/dcf_sensitivity.csv`.
+Outputs: `Outputs/ValuationFootballField.png`, `Outputs/WACCBetaComparison.csv`, `Outputs/DCFSensitivity.csv`.

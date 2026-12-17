@@ -1,9 +1,9 @@
-"""Run every query in vhr_analysis.sql and save each result as a CSV.
+"""Run every query in VHRAnalysis.sql and save each result as a CSV.
 
 Usage (from the repo root):
-    python 02_sql/run_queries.py
+    python "2 SQL/RunQueries.py"
 
-You can also open data/vhr_peers.db in DB Browser for SQLite and paste the
+You can also open Data/VHRPeers.db in DB Browser for SQLite and paste the
 queries in one at a time.
 """
 from pathlib import Path
@@ -12,9 +12,9 @@ import sqlite3
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-DB_PATH = HERE.parent / "data" / "vhr_peers.db"
-SQL_PATH = HERE / "vhr_analysis.sql"
-OUT_DIR = HERE / "outputs"
+DB_PATH = HERE.parent / "Data" / "VHRPeers.db"
+SQL_PATH = HERE / "VHRAnalysis.sql"
+OUT_DIR = HERE / "Outputs"
 
 
 def split_queries(sql_text):

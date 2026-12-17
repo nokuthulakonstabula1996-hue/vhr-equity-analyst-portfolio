@@ -2,7 +2,7 @@
 
 > **Data note:** All data is fictional classroom content from *The Expanded Equity Analyst Skillset* course.
 
-[`VHR_Dashboard.xlsx`](VHR_Dashboard.xlsx) is my Week 1 Excel work:
+[`VHRDashboard.xlsx`](VHRDashboard.xlsx) is my Week 1 Excel work:
 
 - **Peer_Financials_Raw**: cleaned five-company financial statements, 2021 to 2025
 - **Sheet4**: VHR-only extract used for the dashboard

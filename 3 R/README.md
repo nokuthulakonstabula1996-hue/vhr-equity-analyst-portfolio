@@ -4,7 +4,7 @@
 
 ## What this section does
 
-[`vhr_returns_analysis.R`](vhr_returns_analysis.R) uses daily share prices (2021 to 2025) to measure VHR's return, risk and market sensitivity, then compares it with four peers.
+[`VHRReturnsAnalysis.R`](VHRReturnsAnalysis.R) uses daily share prices (2021 to 2025) to measure VHR's return, risk and market sensitivity, then compares it with four peers.
 
 | Step | Technique |
 |---|---|
@@ -19,7 +19,7 @@
 
 ## How to run it
 
-1. Open `vhr_returns_analysis.R` in **RStudio**.
+1. Open `VHRReturnsAnalysis.R` in **RStudio**.
 2. Go to *Session > Set Working Directory > To Source File Location*.
 3. Click **Source**. Missing packages install automatically.
 
@@ -36,9 +36,9 @@
 | Cost of equity: historical beta | **12.0%** |
 | Sharpe ratio | -0.14 (return below the 8.75% risk-free rate) |
 
-![Beta scatter](outputs/vhr_beta_scatter.png)
-![Rolling beta](outputs/vhr_rolling_beta.png)
-![Risk vs return](outputs/peer_risk_return.png)
+![Beta scatter](Outputs/VHRBetaScatter.png)
+![Rolling beta](Outputs/VHRRollingBeta.png)
+![Risk vs return](Outputs/PeerRiskReturn.png)
 
 ## What I found
 

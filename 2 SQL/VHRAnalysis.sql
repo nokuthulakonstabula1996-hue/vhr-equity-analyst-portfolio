@@ -1,18 +1,18 @@
 -- =============================================================================
 -- VHR (ValueHub Retail) equity analysis in SQL
--- Database : data/vhr_peers.db  (SQLite, fictional classroom data)
+-- Database : Data/VHRPeers.db  (SQLite, fictional classroom data)
 -- Author   : Thuli
 --
 -- Notes
 --   * Every column in this database is stored as TEXT, so numbers are CAST to
 --     REAL before doing maths or sorting.
 --   * Financial values are in R'000. Dividing by 1,000,000 gives R billions.
---   * Each query starts with a "name" comment line so run_queries.py can save its
---     output to 02_sql/outputs/<name>.csv
+--   * Each query starts with a "name" comment line so RunQueries.py can save its
+--     output to 2 SQL/Outputs/<name>.csv
 -- =============================================================================
 
 
--- name: 01_company_universe
+-- name: 01CompanyUniverse
 -- Question: Which five companies are in the peer group, and what does the
 --           market think of each one?
 SELECT Ticker,
@@ -26,7 +26,7 @@ FROM Companies
 ORDER BY CAST(Market_Cap AS REAL) DESC;
 
 
--- name: 02_vhr_five_year_trend
+-- name: 02VHRFiveYearTrend
 -- Question: How has VHR grown and how profitable has it been from 2021 to 2025?
 SELECT Year,
        ROUND(CAST(Revenue    AS REAL) / 1e6, 2)     AS Revenue_Rbn,
@@ -41,7 +41,7 @@ WHERE Ticker = 'VHR'
 ORDER BY Year;
 
 
--- name: 03_vhr_revenue_growth
+-- name: 03VHRRevenueGrowth
 -- Question: What was VHR's year-on-year revenue growth?
 -- Concept : window function LAG() looks at the previous row.
 SELECT Year,
@@ -55,7 +55,7 @@ WHERE Ticker = 'VHR'
 ORDER BY Year;
 
 
--- name: 04_peer_comparison_2025
+-- name: 04PeerComparison2025
 -- Question: How does VHR compare with peers in FY2025?
 -- Concept : RANK() window function, so we keep one row per company.
 SELECT Ticker,
@@ -70,7 +70,7 @@ WHERE Year = '2025'
 ORDER BY Revenue_Rank;
 
 
--- name: 05_vhr_cash_flow_quality
+-- name: 05VHRCashFlowQuality
 -- Question: Does VHR turn its profit into cash?
 -- Concept : calculated fields (cash conversion = CFO / Net income).
 SELECT Year,
@@ -84,7 +84,7 @@ WHERE Ticker = 'VHR'
 ORDER BY Year;
 
 
--- name: 06_vhr_stores_by_province
+-- name: 06VHRStoresByProvince
 -- Question: Where are VHR's stores, and how big are they on average?
 -- Concept : GROUP BY + HAVING.
 SELECT Province,
@@ -98,7 +98,7 @@ HAVING COUNT(*) >= 5
 ORDER BY Store_Count DESC;
 
 
--- name: 07_vhr_lease_type_check
+-- name: 07VHRLeaseTypeCheck
 -- Question: Data quality check - are any VHR lease types missing?
 SELECT COALESCE(NULLIF(TRIM(Lease_Type), ''), 'MISSING') AS Lease_Type,
        COUNT(*) AS Store_Count
@@ -108,7 +108,7 @@ GROUP BY 1
 ORDER BY Store_Count DESC;
 
 
--- name: 08_vhr_top10_stores_2025
+-- name: 08VHRTop10Stores2025
 -- Question: Which VHR stores earned the most revenue in 2025?
 -- Concept : JOIN store details to monthly performance, then aggregate.
 SELECT s.Store_ID,
@@ -126,7 +126,7 @@ ORDER BY Revenue_2025_Rm DESC
 LIMIT 10;
 
 
--- name: 09_vhr_revenue_by_format
+-- name: 09VHRRevenueByFormat
 -- Question: Which store formats drive VHR revenue and margin?
 SELECT s.Store_Format,
        COUNT(DISTINCT s.Store_ID)                         AS Stores,
@@ -143,7 +143,7 @@ GROUP BY s.Store_Format
 ORDER BY Revenue_2025_Rm DESC;
 
 
--- name: 10_vhr_monthly_revenue_2025
+-- name: 10VHRMonthlyRevenue2025
 -- Question: Is there seasonality in VHR's 2025 monthly revenue?
 -- Concept : join to the Calendar date dimension (DISTINCT to get one row per month).
 WITH months AS (
@@ -162,7 +162,7 @@ GROUP BY p.Year_Month, m.Month_Name, m.Quarter
 ORDER BY p.Year_Month;
 
 
--- name: 11_vhr_inventory_by_category
+-- name: 11VHRInventoryByCategory
 -- Question: Which product categories have stock-out or waste problems?
 SELECT Category,
        SUM(CAST(Stockouts AS INTEGER))                    AS Total_Stockouts,
@@ -176,7 +176,7 @@ GROUP BY Category
 ORDER BY Total_Stockouts DESC;
 
 
--- name: 12_vhr_valuation_view
+-- name: 12VHRValuationView
 -- Question: Is VHR trading below its target price? Consensus vs model view.
 -- Concept : INNER JOIN + CASE for a simple signal.
 SELECT v.Year,
@@ -199,7 +199,7 @@ WHERE v.Ticker = 'VHR'
 ORDER BY v.Year;
 
 
--- name: 13_vhr_esg_trend
+-- name: 13VHRESGTrend
 -- Question: Is VHR's ESG profile improving?
 SELECT e.Year,
        CAST(e.ESG_Score AS REAL)              AS ESG_Score,
@@ -213,7 +213,7 @@ WHERE e.Ticker = 'VHR'
 ORDER BY e.Year;
 
 
--- name: 14_vhr_evidence_timeline
+-- name: 14VHREvidenceTimeline
 -- Question: What qualitative news do we have on VHR? (events + press releases)
 -- Concept : UNION ALL stacks two tables with the same columns.
 SELECT Event_Date   AS Evidence_Date,
@@ -232,7 +232,7 @@ WHERE Ticker = 'VHR'
 ORDER BY Evidence_Date;
 
 
--- name: 15_vhr_scorecard_cte
+-- name: 15VHRScorecardCTE
 -- Question: One-row FY2025 scorecard for VHR vs the peer average.
 -- Concept : CTEs (WITH) make a multi-step calculation easy to read.
 WITH fy25 AS (

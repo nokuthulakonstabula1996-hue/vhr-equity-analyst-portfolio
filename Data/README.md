@@ -4,10 +4,10 @@
 
 | File | What it is |
 |---|---|
-| `vhr_peers.db` | SQLite database: 5 simulated South African retailers (MRG, VHR, USL, PLC, SMT), 2021 to 2025 |
-| `VHR_press_releases.html` | Three fictional VHR press releases, used for the Python parsing exercise |
+| `VHRPeers.db` | SQLite database: 5 simulated South African retailers (MRG, VHR, USL, PLC, SMT), 2021 to 2025 |
+| `VHRPressReleases.html` | Three fictional VHR press releases, used for the Python parsing exercise |
 
-## Main tables in `vhr_peers.db`
+## Main tables in `VHRPeers.db`
 
 | Table | Rows | Grain |
 |---|---|---|

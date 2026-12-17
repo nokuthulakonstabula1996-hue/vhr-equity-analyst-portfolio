@@ -2,7 +2,7 @@
 
 > **Data note:** All data is fictional classroom content from *The Expanded Equity Analyst Skillset* course. It does not describe any real company.
 
-The notebook [`vhr_ml_models.ipynb`](vhr_ml_models.ipynb) builds two simple scikit-learn models.
+The notebook [`VHRMachineLearning.ipynb`](VHRMachineLearning.ipynb) builds two simple scikit-learn models.
 
 ## Part 1: Regression. What drives store revenue?
 
@@ -15,9 +15,9 @@ The notebook [`vhr_ml_models.ipynb`](vhr_ml_models.ipynb) builds two simple scik
 | Linear regression | 0.80 | about R70m |
 | Random forest | **0.84** | **about R54m** |
 
-**Store size** is by far the biggest driver, followed by company and catchment population. I then used the model to build a **watchlist of VHR stores earning 14% to 22% below their predicted revenue** (`outputs/vhr_store_watchlist.csv`).
+**Store size** is by far the biggest driver, followed by company and catchment population. I then used the model to build a **watchlist of VHR stores earning 14% to 22% below their predicted revenue** (`Outputs/VHRStoreWatchlist.csv`).
 
-![Feature importance](outputs/store_revenue_feature_importance.png)
+![Feature importance](Outputs/StoreRevenueFeatureImportance.png)
 
 ## Part 2: Classification. Will VHR go up tomorrow?
 
@@ -31,8 +31,8 @@ This is the expected answer. Short-term price direction is close to random. ML i
 
 ```bash
 pip install -r requirements.txt
-cd 05_machine_learning
-jupyter notebook vhr_ml_models.ipynb
+cd "5 Machine Learning"
+jupyter notebook VHRMachineLearning.ipynb
 ```
 
 ## What I learned

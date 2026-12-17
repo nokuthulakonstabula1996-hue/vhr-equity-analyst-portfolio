@@ -1,7 +1,7 @@
 # =============================================================================
 # VHR (ValueHub Retail): return, risk and beta analysis in R
 # Author : Thuli
-# Data   : data/vhr_peers.db (fictional classroom data, not a real company)
+# Data   : Data/VHRPeers.db (fictional classroom data, not a real company)
 #
 # Questions answered
 #   1. How much has VHR returned, and how volatile is it?
@@ -9,7 +9,7 @@
 #   3. What cost of equity does that imply (CAPM)?
 #   4. How does VHR compare with its four peers on risk and return?
 #
-# Run in RStudio: open this file, set the working directory to the 03_r
+# Run in RStudio: open this file, set the working directory to the "3 R"
 # folder (Session > Set Working Directory > To Source File Location), then
 # click "Source".
 # =============================================================================
@@ -20,7 +20,7 @@ to_install <- packages[!packages %in% rownames(installed.packages())]
 if (length(to_install) > 0) install.packages(to_install)
 suppressPackageStartupMessages(invisible(lapply(packages, library, character.only = TRUE)))
 
-dir.create("outputs", showWarnings = FALSE)
+dir.create("Outputs", showWarnings = FALSE)
 
 # Chart colours: VHR in blue, peers in grey
 vhr_blue  <- "#257de0"
@@ -28,8 +28,8 @@ peer_grey <- "#b5b5b5"
 theme_set(theme_minimal(base_size = 12))
 
 # ---- 1. Load the data --------------------------------------------------------
-db_path <- file.path("..", "data", "vhr_peers.db")
-if (!file.exists(db_path)) stop("Can't find the database. Set the working directory to 03_r.")
+db_path <- file.path("..", "Data", "VHRPeers.db")
+if (!file.exists(db_path)) stop("Can't find the database. Set the working directory to 3 R.")
 
 con <- dbConnect(RSQLite::SQLite(), db_path)
 
@@ -141,14 +141,14 @@ peer_summary <- prices %>%
   arrange(desc(Total_Price_Return))
 
 print(peer_summary, width = Inf)
-write.csv(peer_summary, "outputs/peer_risk_return_summary.csv", row.names = FALSE)
-write.csv(ke_table, "outputs/vhr_cost_of_equity.csv", row.names = FALSE)
+write.csv(peer_summary, "Outputs/PeerRiskReturnSummary.csv", row.names = FALSE)
+write.csv(ke_table, "Outputs/VHRCostOfEquity.csv", row.names = FALSE)
 
 # ---- 7. Charts ---------------------------------------------------------------
 p1 <- ggplot(vhr, aes(Date, Close)) +
   geom_line(colour = vhr_blue, linewidth = 0.8) +
   labs(title = "VHR share price, 2021 to 2025", x = NULL, y = "Closing price (R)")
-ggsave("outputs/vhr_price.png", p1, width = 8, height = 4, dpi = 150, bg = "white")
+ggsave("Outputs/VHRPrice.png", p1, width = 8, height = 4, dpi = 150, bg = "white")
 
 p2 <- ggplot(vhr, aes(Market_Return, Daily_Return)) +
   geom_point(colour = vhr_blue, alpha = 0.35, size = 1.5) +
@@ -156,7 +156,7 @@ p2 <- ggplot(vhr, aes(Market_Return, Daily_Return)) +
   labs(title = sprintf("VHR vs market daily returns: beta = %.2f, R-squared = %.2f",
                        beta_regression, summary(vhr_model)$r.squared),
        x = "Market daily return", y = "VHR daily return")
-ggsave("outputs/vhr_beta_scatter.png", p2, width = 7, height = 5, dpi = 150, bg = "white")
+ggsave("Outputs/VHRBetaScatter.png", p2, width = 7, height = 5, dpi = 150, bg = "white")
 
 p3 <- ggplot(filter(vhr, !is.na(Rolling_Beta)), aes(Date, Rolling_Beta)) +
   geom_line(colour = vhr_blue, linewidth = 0.8) +
@@ -164,7 +164,7 @@ p3 <- ggplot(filter(vhr, !is.na(Rolling_Beta)), aes(Date, Rolling_Beta)) +
   annotate("text", x = min(vhr$Date) + 400, y = first(vhr$Beta_Assumed) + 0.05,
            label = "Assumed beta in valuation (0.98)", hjust = 0) +
   labs(title = "VHR rolling 1-year beta", x = NULL, y = "Beta")
-ggsave("outputs/vhr_rolling_beta.png", p3, width = 8, height = 4, dpi = 150, bg = "white")
+ggsave("Outputs/VHRRollingBeta.png", p3, width = 8, height = 4, dpi = 150, bg = "white")
 
 p4 <- ggplot(peer_summary, aes(Annual_Volatility, Annual_Return)) +
   geom_point(aes(colour = Ticker == "VHR"), size = 4) +
@@ -176,6 +176,6 @@ p4 <- ggplot(peer_summary, aes(Annual_Volatility, Annual_Return)) +
        subtitle = "All five shares have almost the same volatility, so return is what separates them",
        x = "Annualised volatility",
        y = "Annualised return")
-ggsave("outputs/peer_risk_return.png", p4, width = 7, height = 5, dpi = 150, bg = "white")
+ggsave("Outputs/PeerRiskReturn.png", p4, width = 7, height = 5, dpi = 150, bg = "white")
 
-cat("\nDone. Tables and charts saved in 03_r/outputs/\n")
+cat("\nDone. Tables and charts saved in 3 R/Outputs/\n")

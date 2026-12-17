@@ -4,9 +4,9 @@
 
 ## What this section does
 
-The notebook [`vhr_python_analysis.ipynb`](vhr_python_analysis.ipynb) runs top to bottom and covers four steps:
+The notebook [`VHRPythonAnalysis.ipynb`](VHRPythonAnalysis.ipynb) runs top to bottom and covers four steps:
 
-1. **Web scraping practice.** It parses `VHR_press_releases.html` with BeautifulSoup and combines it with press releases from the database.
+1. **Web scraping practice.** It parses `VHRPressReleases.html` with BeautifulSoup and combines it with press releases from the database.
 2. **Text tagging.** It uses simple keyword rules to tag each release by theme (value, operations, growth, digital, ESG).
 3. **Financial ratios.** It calculates growth, margins, ROE, cash conversion, leverage and payout for VHR and its peers.
 4. **Total shareholder return.** It works out price return plus dividends over 5 years, with a "growth of R100" chart.
@@ -17,22 +17,22 @@ Finally, a reusable `company_snapshot(ticker)` function repeats the analysis for
 
 ```bash
 pip install -r requirements.txt
-cd 04_python
-jupyter notebook vhr_python_analysis.ipynb
+cd "4 Python"
+jupyter notebook VHRPythonAnalysis.ipynb
 ```
 
 ## Outputs
 
 | File | Description |
 |---|---|
-| `outputs/vhr_news_tagged.csv` | All VHR releases with themes and word counts |
-| `outputs/vhr_ratios.csv` | VHR ratios, 2021 to 2025 |
-| `outputs/total_return_summary.csv` | Price, dividend and total return for all 5 companies |
-| `outputs/company_snapshots.csv` | One-row summary per company |
-| `outputs/*.png` | Charts |
+| `Outputs/VHRNewsTagged.csv` | All VHR releases with themes and word counts |
+| `Outputs/VHRRatios.csv` | VHR ratios, 2021 to 2025 |
+| `Outputs/TotalReturnSummary.csv` | Price, dividend and total return for all 5 companies |
+| `Outputs/CompanySnapshots.csv` | One-row summary per company |
+| `Outputs/*.png` | Charts |
 
-![Peer ratios](outputs/peer_ratios_2025.png)
-![Price growth](outputs/price_growth_vs_peers.png)
+![Peer ratios](Outputs/PeerRatios2025.png)
+![Price growth](Outputs/PriceGrowthVsPeers.png)
 
 ## What I found
 

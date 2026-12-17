@@ -5,7 +5,7 @@ Pulls together the valuation evidence for ValueHub Retail (VHR) and builds:
   * a simple single-stage DCF check, with a WACC x growth sensitivity table
   * a WACC comparison using the assumed beta vs the historical beta from the R section
 
-Run from the repo root:  python 06_capstone/capstone_analysis.py
+Run from the repo root:  python "6 Capstone/CapstoneAnalysis.py"
 Data is fictional classroom content.
 """
 from pathlib import Path
@@ -15,12 +15,12 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-DB = HERE.parent / "data" / "vhr_peers.db"
-OUT = HERE / "outputs"
+DB = HERE.parent / "Data" / "VHRPeers.db"
+OUT = HERE / "Outputs"
 OUT.mkdir(exist_ok=True)
 
 VHR_BLUE, GREY = "#257de0", "#b5b5b5"
-HISTORICAL_BETA = 0.543   # from 03_r/vhr_returns_analysis.R
+HISTORICAL_BETA = 0.543   # from 3 R/VHRReturnsAnalysis.R
 
 con = sqlite3.connect(DB)
 val = pd.read_sql_query(
@@ -65,7 +65,7 @@ ax.set_xlabel("Value per share (R)")
 ax.spines[["top", "right"]].set_visible(False)
 ax.grid(axis="x", color="#e6e6e6")
 plt.tight_layout()
-plt.savefig(OUT / "valuation_football_field.png", dpi=150)
+plt.savefig(OUT / "ValuationFootballField.png", dpi=150)
 plt.close()
 
 # ---- 2. WACC: assumed beta vs historical beta ---------------------------------
@@ -93,13 +93,13 @@ def value_per_share(w, g):
 wacc_table["Simple_DCF_Value"] = [round(value_per_share(w, wacc_in["Terminal_Growth"]), 2)
                                   for w in wacc_table["WACC"]]
 wacc_table["Upside_vs_Price"] = (wacc_table["Simple_DCF_Value"] / price - 1).round(3)
-wacc_table.to_csv(OUT / "wacc_beta_comparison.csv", index=False)
+wacc_table.to_csv(OUT / "WACCBetaComparison.csv", index=False)
 
 waccs = [0.10, 0.11, 0.12, 0.1245, 0.13]
 growths = [0.03, 0.04, 0.05]
 sens = pd.DataFrame({f"g = {g:.0%}": [value_per_share(w, g) for w in waccs] for g in growths},
                     index=[f"WACC {w:.2%}" for w in waccs]).round(2)
-sens.to_csv(OUT / "dcf_sensitivity.csv")
+sens.to_csv(OUT / "DCFSensitivity.csv")
 
 # ---- 4. Print a summary ----------------------------------------------------------
 print(f"Share price: R{price:.2f}")

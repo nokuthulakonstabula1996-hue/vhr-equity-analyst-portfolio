@@ -8,19 +8,19 @@ I used SQL to answer analyst questions about **ValueHub Retail (VHR)** and compa
 
 | File | What it is |
 |---|---|
-| [`vhr_analysis.sql`](vhr_analysis.sql) | 15 commented queries, each answering one business question |
-| [`run_queries.py`](run_queries.py) | Small helper that runs every query and saves the results |
-| [`outputs/`](outputs/) | One CSV per query |
+| [`VHRAnalysis.sql`](VHRAnalysis.sql) | 15 commented queries, each answering one business question |
+| [`RunQueries.py`](RunQueries.py) | Small helper that runs every query and saves the results |
+| [`Outputs/`](Outputs/) | One CSV per query |
 
 ## How to run it
 
-**Option A: DB Browser for SQLite.** Open `data/vhr_peers.db`, go to *Execute SQL*, and paste any query.
+**Option A: DB Browser for SQLite.** Open `Data/VHRPeers.db`, go to *Execute SQL*, and paste any query.
 
 **Option B: Python.** From the repo root:
 
 ```bash
 pip install -r requirements.txt
-python 02_sql/run_queries.py
+python "2 SQL/RunQueries.py"
 ```
 
 ## SQL skills shown
