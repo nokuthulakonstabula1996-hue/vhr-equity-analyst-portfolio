@@ -1,31 +1,31 @@
-# 05 · Machine learning: Two beginner models
+# 5 Machine Learning: Two Simple Models
 
-> **Data note:** All data is fictional classroom content from *The Expanded Equity Analyst Skillset* course. It does not describe any real company.
+The data used here was made up for the course.
 
-The notebook [`VHRMachineLearning.ipynb`](VHRMachineLearning.ipynb) builds two simple scikit-learn models.
+The notebook VHRMachineLearning.ipynb has two small models built with scikit-learn.
 
-## Part 1: Regression. What drives store revenue?
+## Model 1: What drives store sales?
 
-- **Data:** 500 stores across 5 retailers, with 2025 revenue as the target.
-- **Features:** store size, catchment population, income index, competition index, format, mall flag, company.
-- **Models:** linear regression and random forest, tested on 25% of stores the model hasn't seen.
+I used all 500 stores from the five companies and tried to predict each store's sales in 2025. The model gets the things you would know before opening a store: its size, how many people live nearby, how wealthy the area is, how much competition there is, the type of store, whether it is in a mall, and which company owns it.
 
-| Model | R² (test) | Mean absolute error |
+I kept a quarter of the stores aside to test the model on stores it had never seen. I tried two models:
+
+| Model | How much it explains (R²) | Average miss |
 |---|---|---|
 | Linear regression | 0.80 | about R70m |
-| Random forest | **0.84** | **about R54m** |
+| Random forest | 0.84 | about R54m |
 
-**Store size** is by far the biggest driver, followed by company and catchment population. I then used the model to build a **watchlist of VHR stores earning 14% to 22% below their predicted revenue** (`Outputs/VHRStoreWatchlist.csv`).
+Store size matters the most by far. After that comes which company owns the store and how many people live nearby.
 
-![Feature importance](Outputs/StoreRevenueFeatureImportance.png)
+I then used the model to find VHR stores that are selling a lot less than expected. There are 10 stores selling between 14% and 22% below what the model predicts. They are in Outputs/VHRStoreWatchlist.csv.
 
-## Part 2: Classification. Will VHR go up tomorrow?
+![What drives store sales](Outputs/StoreRevenueFeatureImportance.png)
 
-- **Features:** today's return, market return, 5-day momentum, 20-day volatility.
-- **Split by time:** trained on 2021 to 2024 and tested on 2025, with no shuffling.
-- **Result:** logistic regression got **47%** right, worse than always guessing "up" (**53%**).
+## Model 2: Will VHR's share price go up tomorrow?
 
-This is the expected answer. Short-term price direction is close to random. ML is more useful for fundamentals, like store revenue, than for timing the market.
+Here I tried to predict whether the share would be up or down the next day, using today's move, the market's move, the last 5 days and how jumpy the share has been lately. I trained on 2021 to 2024 and tested on 2025. With share prices you can't mix up the days, otherwise the model gets to peek at the future.
+
+It got 47% right. Just guessing "up" every day would have got 53%, so the model was worse than a guess. That is pretty much what I expected, because day to day share moves are close to random. It showed me that machine learning is more useful for business questions like store sales than for guessing share prices.
 
 ## How to run it
 
@@ -37,7 +37,7 @@ jupyter notebook VHRMachineLearning.ipynb
 
 ## What I learned
 
-- Train/test split, and why time series must be split by date, not shuffled
-- One-hot encoding of categories
-- Comparing a model to a simple baseline before trusting it
-- Reading R², MAE, accuracy and a confusion matrix
+- How to split data into a training set and a test set, and why share prices have to be split by date
+- How to turn text categories into numbers a model can use
+- Why you should always compare a model with a simple guess first
+- How to read R², average error, accuracy and a confusion matrix

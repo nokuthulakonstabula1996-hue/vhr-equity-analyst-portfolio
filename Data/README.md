@@ -1,28 +1,23 @@
 # Data
 
-> **All data in this folder is fictional classroom content** from *The Expanded Equity Analyst Skillset* course (July 2026). The companies, prices, financials, stores and press releases are simulated for teaching. They do not describe any real business and are not investment information.
+All the data in this folder was made up for The Expanded Equity Analyst Skillset course. The companies, share prices, financials, stores and press releases are not real.
 
-| File | What it is |
-|---|---|
-| `VHRPeers.db` | SQLite database: 5 simulated South African retailers (MRG, VHR, USL, PLC, SMT), 2021 to 2025 |
-| `VHRPressReleases.html` | Three fictional VHR press releases, used for the Python parsing exercise |
+There are two files:
 
-## Main tables in `VHRPeers.db`
+- **VHRPeers.db** is a SQLite database with five South African retailers (MRG, VHR, USL, PLC and SMT) from 2021 to 2025.
+- **VHRPressReleases.html** is a small web page with three VHR press releases. I used it in the Python section.
 
-| Table | Rows | Grain |
-|---|---|---|
-| `Companies` | 5 | One row per company |
-| `Financial_Statements` | 25 | Company × year (values in R'000) |
-| `Valuations`, `Scenario_Valuation_Matrix` | 25 | Company × year |
-| `Valuation_Assumptions` | 5 | Company (risk-free rate, ERP, beta, WACC) |
-| `Share_Prices` | 6,240 | Company × trading day |
-| `Stores` | 500 | Store |
-| `Store_Performance` | 30,000 | Store × month |
-| `Inventory` | 20,000 | Store × category × year |
-| `ESG_Metrics` | 25 | Company × year |
-| `Corporate_Events`, `Press_Releases` | 15 each | Event |
-| `Macroeconomic_Data` | 60 | Month |
-| `Calendar` | 1,826 | Day |
-| `Data_Dictionary` | 237 | Field definitions for every table |
+## What is in the database
 
-Every column is stored as **TEXT**, so the code converts values to numbers (`CAST` in SQL, `pd.to_numeric` in Python, `as.numeric` in R).
+- Company details for the five retailers
+- Yearly financial statements (amounts are in thousands of rand)
+- Valuations, target prices and the assumptions behind them
+- Daily share prices, about 1,250 trading days for each company
+- 500 stores, with monthly sales for each one
+- Stock levels by product category
+- ESG scores
+- Company events and press releases
+- Monthly economic numbers like inflation and interest rates
+- A calendar table and a data dictionary that explains every column
+
+One thing to know: every column is saved as text, even the numbers. So the code always turns values into numbers before doing any maths.

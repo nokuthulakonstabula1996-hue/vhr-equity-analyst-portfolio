@@ -1,74 +1,72 @@
-# 06 · Capstone: VHR investment case
+# 6 Capstone: Should You Buy VHR?
 
-> **Data note:** ValueHub Retail (VHR) is a fictional company from *The Expanded Equity Analyst Skillset* course. All figures are classroom data. This is a learning exercise, **not investment advice**.
+ValueHub Retail (VHR) is a made up company from the course, and all the numbers are classroom data. This is a learning exercise, not investment advice.
 
-**Question:** The market consensus on VHR is **Hold**, while the scenario valuation model says **BUY**. Which view does the evidence support?
+## The question
 
-**My view: lean BUY, with moderate conviction.** At R44.43, the share trades about 13% below the blended target of R50.21. My R work suggests the valuation's risk assumption is too cautious. The main risks are thin margins and above-peer debt.
+The market's view on VHR is Hold. The course valuation model says Buy. I used everything from the earlier sections to decide which one I agree with.
 
----
+My view is that I lean towards Buy, but I'm not very confident. The share is at R44.43, about 13% under the target of R50.21. I also think the valuation uses a risk number that is too high. What holds me back is that VHR makes thin margins and has more debt than the others.
 
-## 1. Business quality (SQL and Python)
+## 1. Is it a good business?
 
-| FY2025 | VHR | Peer average |
+Using the SQL and Python work, this is how VHR looked in 2025:
+
+| | VHR | Average of the other four |
 |---|---|---|
-| Revenue | R41.1bn (2nd of 5) | |
-| Revenue growth | 8% a year, every year since 2021 | |
-| EBITDA margin | 10.0% | 15.0% |
-| ROE | 18.0% (2nd of 5) | 14.4% |
-| Debt / equity | 0.93 | 0.60 |
-| Net debt / EBITDA | 1.6x | |
-| Cash conversion (CFO / net income) | 1.57x | |
+| Sales | R41.1bn, second biggest | |
+| Sales growth | About 8% every year since 2021 | |
+| EBITDA margin | 10% | 15% |
+| Return on equity | 18%, second best | 14.4% |
+| Debt to equity | 0.93 | 0.60 |
+| Net debt to EBITDA | 1.6 times | |
+| Operating cash flow compared to profit | 1.57 times | |
 
-VHR is a **volume business**: low margins, high turnover, and steady growth. It converts profit into cash well, and free cash flow has been positive every year. Its ESG score has risen every year, from 69 to 77. Its news flow focuses on customer value and store operations, which is consistent with the strategy. *Sources: [2 SQL](../2%20SQL), [4 Python](../4%20Python).*
+VHR sells a lot of goods at low prices and makes small margins. It grows steadily, turns its profit into cash well, and its free cash flow has been positive every year. Its ESG score has gone up every year, from 69 to 77. Its press releases mostly talk about customer value and running the stores well, which matches what the company says it does.
 
-## 2. Share price performance (R and Python)
+## 2. How has the share done?
 
-- 5-year total return of **about 44%** (27% price plus 17% dividends). That ranks 4th of 5, well behind SMT and USL.
-- Volatility of **17.5%**, about the same as peers.
-- Historical **beta of 0.54**, against **0.98** assumed in the valuation model. The market explains only 12% of VHR's daily moves.
+Using the R and Python work:
 
-*Sources: [3 R](../3%20R), [4 Python](../4%20Python).*
+- Over five years the share returned about 44% (27% from the price and 17% from dividends). That is fourth out of five.
+- It moves up and down about as much as the others (17.5% a year).
+- Its beta from the price history is 0.54, but the valuation uses 0.98. The market only explains about 12% of its daily moves.
 
-## 3. Valuation (capstone script)
+## 3. What is it worth?
 
-![Football field](Outputs/ValuationFootballField.png)
+![Valuation chart](Outputs/ValuationFootballField.png)
 
-Four of the five valuation points sit above the share price. Only P/B (R29.12) is below, and book value is a weak guide for a high-ROE retailer. The bear case (R41.49) is only about 7% below the current price, while the bull case (R60.79) is 37% above. That is an **asymmetric risk/reward**.
+Four out of five valuation methods give a value above today's price. Only price to book comes in lower (R29.12), and I don't think book value says much about a shop that earns a high return on equity. The worst case in the valuation (R41.49) is only about 7% below today's price, while the best case (R60.79) is 37% above. So there is more room to go up than down.
 
-**The beta point matters.** I rebuilt the WACC with the historical beta from R:
+The beta point makes a big difference. I worked out the cost of capital again using the beta from the R section:
 
-| Case | Beta | Cost of equity | WACC | Simple DCF value | vs price |
+| | Beta | Cost of equity | WACC | Simple DCF value | Compared to price |
 |---|---|---|---|---|---|
-| Assumed beta | 0.98 | 14.6% | 12.45% | R42.80 | -4% |
-| Historical beta | 0.54 | 12.0% | 10.70% | R58.28 | +31% |
+| Valuation beta | 0.98 | 14.6% | 12.45% | R42.80 | 4% lower |
+| Beta from price history | 0.54 | 12.0% | 10.70% | R58.28 | 31% higher |
 
-*The simple DCF is a single-stage check (FCFF × (1+g) / (WACC − g), less net debt) with g = 4%. It is deliberately basic and is not the course's full DCF.* The result is very sensitive to WACC (see [`Outputs/DCFSensitivity.csv`](Outputs/DCFSensitivity.csv)). Even a halfway beta assumption would put value above today's price.
+The DCF here is a very simple one I did as a check, assuming the cash flow grows 4% a year forever. It is not the full DCF from the course. The answer changes a lot when WACC changes (see Outputs/DCFSensitivity.csv). Even if you meet halfway on beta, the value still comes out above today's share price.
 
-## 4. Machine learning angle
+## 4. What machine learning added
 
-- A random forest explains **84% of store revenue differences**, mainly through store size. It flags 10 VHR stores earning 14% to 22% below expectation. These are questions for management, and possible upside if fixed.
-- A model that tried to predict next-day price direction **did worse than guessing**, so the case does not rely on timing.
+- The store model explains 84% of the difference in sales between stores, mostly because of store size. It picked out 10 VHR stores that are selling 14% to 22% less than expected. I would ask management about those, and fixing them could add value.
+- The model that tried to guess tomorrow's share price did worse than a plain guess, so my view doesn't depend on timing the market.
 
-*Source: [5 Machine Learning](../5%20Machine%20Learning).*
+## 5. What could go wrong
 
-## 5. Risks to the view
+1. Margins are thin. If the EBITDA margin drops by just 1 percentage point, EBITDA falls by about 10%.
+2. VHR has more debt than the others, so higher interest rates would hurt it more.
+3. The share has not done well in the past. Its Sharpe ratio is negative and it returned less than most of the others. The market might keep pricing it low.
+4. Beta is only an estimate. Using the lower one is my own judgement call.
 
-1. **Thin margins.** A 1-point fall in EBITDA margin removes about 10% of EBITDA.
-2. **Leverage.** Debt/equity is above peers, so rising interest rates would hurt more.
-3. **Weak past returns.** The Sharpe ratio is negative and total return trails peers. The market may keep giving VHR a discount.
-4. **Beta is an estimate.** Using historical beta is a judgement call. I use it as evidence, not as a replacement for the house assumption.
+## 6. My conclusion
 
-## 6. Conclusion
+I think the numbers support the model's Buy more than the market's Hold, but only a little. VHR grows steadily, earns a good return on equity, turns profit into cash, and I think its risk is being overestimated. The thin margins and the debt are why I'm not more confident.
 
-The evidence supports the **model's BUY more than the consensus Hold**, but only modestly. Solid growth, strong ROE, good cash conversion and a likely over-stated cost of equity point to upside. Thin margins and leverage are why conviction stays moderate.
-
----
-
-### How to reproduce
+## How to run it
 
 ```bash
 python "6 Capstone/CapstoneAnalysis.py"
 ```
 
-Outputs: `Outputs/ValuationFootballField.png`, `Outputs/WACCBetaComparison.csv`, `Outputs/DCFSensitivity.csv`.
+This saves the valuation chart and two CSV files (the beta comparison and the DCF sensitivity table) in the Outputs folder.

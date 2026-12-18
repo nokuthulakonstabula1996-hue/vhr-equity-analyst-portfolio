@@ -1,17 +1,15 @@
-# 04 · Python: Press releases, ratios and total return
+# 4 Python: Press Releases, Ratios and Total Return
 
-> **Data note:** All data is fictional classroom content from *The Expanded Equity Analyst Skillset* course. The press releases are invented teaching material and are not real company announcements.
+The data used here was made up for the course, and that includes the press releases.
 
-## What this section does
+Everything is in one notebook, VHRPythonAnalysis.ipynb. You can read it on GitHub without running anything. It does four things:
 
-The notebook [`VHRPythonAnalysis.ipynb`](VHRPythonAnalysis.ipynb) runs top to bottom and covers four steps:
+1. Reads the VHR press releases from a web page using BeautifulSoup, and adds the ones from the database.
+2. Tags each press release by topic (customer value, store operations, growth, digital and ESG) by looking for keywords.
+3. Works out ratios for VHR and the other four, like growth, margins, return on equity, cash flow and debt.
+4. Works out total return over five years, which is the share price change plus dividends.
 
-1. **Web scraping practice.** It parses `VHRPressReleases.html` with BeautifulSoup and combines it with press releases from the database.
-2. **Text tagging.** It uses simple keyword rules to tag each release by theme (value, operations, growth, digital, ESG).
-3. **Financial ratios.** It calculates growth, margins, ROE, cash conversion, leverage and payout for VHR and its peers.
-4. **Total shareholder return.** It works out price return plus dividends over 5 years, with a "growth of R100" chart.
-
-Finally, a reusable `company_snapshot(ticker)` function repeats the analysis for any company.
+At the end there is a small function that does the summary for any company, so you don't have to repeat the steps by hand.
 
 ## How to run it
 
@@ -21,21 +19,13 @@ cd "4 Python"
 jupyter notebook VHRPythonAnalysis.ipynb
 ```
 
-## Outputs
+The results are saved as CSV files and charts in the Outputs folder.
 
-| File | Description |
-|---|---|
-| `Outputs/VHRNewsTagged.csv` | All VHR releases with themes and word counts |
-| `Outputs/VHRRatios.csv` | VHR ratios, 2021 to 2025 |
-| `Outputs/TotalReturnSummary.csv` | Price, dividend and total return for all 5 companies |
-| `Outputs/CompanySnapshots.csv` | One-row summary per company |
-| `Outputs/*.png` | Charts |
-
-![Peer ratios](Outputs/PeerRatios2025.png)
-![Price growth](Outputs/PriceGrowthVsPeers.png)
+![Ratios against peers](Outputs/PeerRatios2025.png)
+![Share price against peers](Outputs/PriceGrowthVsPeers.png)
 
 ## What I found
 
-- VHR's news flow focuses on **store operations and customer value**, which matches its low-cost strategy.
-- VHR has a **low margin (10%) but high ROE (18%)**, the second best in the group.
-- Over 5 years VHR returned about **27% from price and 17% from dividends, about 44% in total**. That ranks 4th of 5, with similar volatility to peers.
+- Most of VHR's press releases talk about store operations and giving customers value, which fits a low price retailer.
+- VHR has a low margin (10%) but a high return on equity (18%), the second best of the five.
+- Over five years VHR made about 27% from the share price and about 17% from dividends, so about 44% in total. That puts it fourth out of five. All five shares moved up and down by about the same amount.

@@ -1,60 +1,62 @@
-# VHR equity analyst portfolio
+# VHR Equity Analyst Portfolio
 
-**An equity analysis of ValueHub Retail (VHR) using Excel, SQL, R, Python and machine learning.**
+This is my portfolio from The Expanded Equity Analyst Skillset course (2026). I looked at one company, ValueHub Retail (VHR), using Excel, SQL, R, Python and some basic machine learning. At the end I put it all together in a short investment case.
 
-Built during *The Expanded Equity Analyst Skillset* course (2026). Each folder uses a different tool on the same dataset, and the capstone brings the results together into one investment view.
+**Please note:** all the data here is made up for the course. VHR and the other four retailers (MRG, USL, PLC and SMT) are not real companies, and nothing here is investment advice.
 
-> ⚠️ **Data disclaimer:** All data in this repository is **fictional classroom content**. ValueHub Retail and its peers (MRG, USL, PLC, SMT) are simulated South African retailers created for teaching. Nothing here describes a real company or is investment advice.
+## The question I tried to answer
 
----
+The market says VHR is a Hold. The course valuation model says it is a Buy. I wanted to see which one the numbers back up.
 
-## The question
+My answer is that I lean towards Buy, but I'm not very confident about it. The share price is about 13% below the target price. VHR also moves less with the market than the valuation assumes, so I think the valuation is being too careful. On the other side, VHR makes thin margins and carries more debt than the others. You can read the full write up in the [Capstone folder](6%20Capstone/README.md).
 
-The market consensus on VHR is **Hold**. The scenario valuation model says **BUY**. **Which does the evidence support?**
+![Valuation chart](6%20Capstone/Outputs/ValuationFootballField.png)
 
-**Answer (capstone): lean BUY, moderate conviction.** The share trades about 13% below its blended target. Its historical beta (0.54) is far below the 0.98 used in the valuation, which suggests the cost of equity is overstated. Thin margins and above-peer debt keep conviction moderate. [Read the full case →](6%20Capstone/README.md)
+## What is in each folder
 
-![Valuation football field](6%20Capstone/Outputs/ValuationFootballField.png)
+| Folder | What I did |
+|---|---|
+| [1 Excel](1%20Excel) | Cleaned the financial data and built a VHR dashboard with pivot tables |
+| [2 SQL](2%20SQL) | Wrote 15 queries to look at growth, stores, stock, valuation and ESG |
+| [3 R](3%20R) | Worked out returns, risk and beta from daily share prices, with charts |
+| [4 Python](4%20Python) | Read the press releases from a web page, worked out ratios and total return |
+| [5 Machine Learning](5%20Machine%20Learning) | Predicted store sales, and tried (and failed) to predict the share price |
+| [6 Capstone](6%20Capstone) | Brought it all together into one investment view |
+| [Data](Data) | The database and the press releases page |
 
-## What's inside
-
-| Folder | Tool | What I did |
-|---|---|---|
-| [`1 Excel`](1%20Excel) | Excel | Cleaned the peer financials and built a VHR pivot dashboard |
-| [`2 SQL`](2%20SQL) | SQL (SQLite) | 15 queries: trends, peer ranking, stores, inventory, valuation, ESG (joins, CTEs, window functions) |
-| [`3 R`](3%20R) | R / RStudio | Returns, volatility, drawdown, beta (formula and regression), CAPM cost of equity, rolling beta, ggplot2 charts |
-| [`4 Python`](4%20Python) | Python | Parsed the press releases from HTML, tagged themes, calculated ratios and total shareholder return |
-| [`5 Machine Learning`](5%20Machine%20Learning) | scikit-learn | Store revenue regression (R² 0.84) and a next-day price direction classifier |
-| [`6 Capstone`](6%20Capstone) | Python | Valuation football field, WACC with historical beta, DCF sensitivity, investment memo |
-| [`Data`](Data) | | SQLite database and press release HTML |
-
-## Key findings at a glance
+## Main numbers for VHR
 
 | | |
 |---|---|
-| Revenue | R41.1bn in FY2025, growing 8% a year |
-| EBITDA margin | 10.0%, against a peer average of 15.0% |
-| ROE | 18.0%, 2nd of 5 |
-| 5-year total return | about 44% (price plus dividends), 4th of 5 |
-| Historical beta | 0.54, against 0.98 assumed |
-| Share price vs target | R44.43 vs R50.21 (+13%) |
+| Sales in 2025 | R41.1bn, growing about 8% a year |
+| EBITDA margin | 10%, while the others average 15% |
+| Return on equity | 18%, second best of the five |
+| Return over 5 years | About 44% including dividends, fourth of five |
+| Beta | 0.54 from the share price history, but the valuation uses 0.98 |
+| Share price vs target | R44.43 vs R50.21 |
 
 ## How to run it
 
+For the Python parts, install the packages first and then run the scripts:
+
 ```bash
-# Python (SQL runner, notebooks, capstone)
 pip install -r requirements.txt
 python "2 SQL/RunQueries.py"
 python "6 Capstone/CapstoneAnalysis.py"
-jupyter notebook            # then open the "4 Python" and "5 Machine Learning" folders
-
-# R: open "3 R/VHRReturnsAnalysis.R" in RStudio, set the working directory
-# to that folder, and click Source
+jupyter notebook
 ```
 
-## Skills shown
+Jupyter will open in your browser, and from there you can open the notebooks in the "4 Python" and "5 Machine Learning" folders.
 
-**Data:** SQL joins, CTEs, window functions, data quality checks · **Statistics:** returns, volatility, beta, regression, hypothesis testing · **Finance:** ratio analysis, TSR, CAPM, WACC, DCF, relative valuation · **Programming:** Python (pandas, BeautifulSoup, matplotlib), R (dplyr, ggplot2) · **ML:** train/test split, linear regression, random forest, logistic regression, baselines
+For R, open "3 R/VHRReturnsAnalysis.R" in RStudio, set the working directory to that folder and click Source.
+
+## What I learned
+
+- SQL: joining tables, grouping, ranking and checking data for gaps
+- R: returns, volatility, beta, regression and simple hypothesis tests
+- Python: pandas, reading HTML, and making charts
+- Finance: ratios, total shareholder return, cost of equity, WACC and a simple DCF
+- Machine learning: splitting data into training and testing sets, and checking a model against a simple guess before trusting it
 
 ## About me
 

@@ -1,50 +1,43 @@
-# 02 · SQL: Querying the VHR peer database
+# 2 SQL: Asking Questions of the Database
 
-> **Data note:** All data is fictional classroom content from *The Expanded Equity Analyst Skillset* course. It does not describe any real company.
+The data used here was made up for the course.
 
-## What this section does
+In this part I used SQL to find out more about VHR and how it compares with the other four retailers. There are three things in this folder:
 
-I used SQL to answer analyst questions about **ValueHub Retail (VHR)** and compare it with four peers (MRG, PLC, SMT, USL).
-
-| File | What it is |
-|---|---|
-| [`VHRAnalysis.sql`](VHRAnalysis.sql) | 15 commented queries, each answering one business question |
-| [`RunQueries.py`](RunQueries.py) | Small helper that runs every query and saves the results |
-| [`Outputs/`](Outputs/) | One CSV per query |
+- **VHRAnalysis.sql** has 15 queries. Each one starts with a comment saying what question it answers.
+- **RunQueries.py** is a small Python script that runs all the queries and saves the results.
+- **Outputs** has the result of each query saved as a CSV file.
 
 ## How to run it
 
-**Option A: DB Browser for SQLite.** Open `Data/VHRPeers.db`, go to *Execute SQL*, and paste any query.
+The easiest way is DB Browser for SQLite. Open Data/VHRPeers.db, go to the Execute SQL tab, and paste in any query.
 
-**Option B: Python.** From the repo root:
+You can also run them all at once with Python from the main folder:
 
 ```bash
 pip install -r requirements.txt
 python "2 SQL/RunQueries.py"
 ```
 
-## SQL skills shown
+## What the queries cover
 
-| Skill | Queries |
-|---|---|
-| `SELECT`, `WHERE`, `ORDER BY`, `CAST`, `ROUND` | 01, 02 |
-| Window functions (`LAG`, `RANK`) | 03, 04 |
-| Calculated ratios | 05 |
-| `GROUP BY` and `HAVING` | 06, 11 |
-| Data quality checks (`COALESCE`, `NULLIF`) | 07 |
-| `JOIN` across tables | 08, 09, 10, 12 |
-| Date dimension (`Calendar` table) | 10 |
-| `CASE` business logic | 12 |
-| `UNION ALL` | 14, 15 |
-| CTEs (`WITH`) | 10, 15 |
+I started simple with SELECT, WHERE and ORDER BY, and then moved on to:
+
+- GROUP BY and HAVING to count stores by province
+- JOINs to link stores to their monthly sales
+- LAG and RANK to work out growth and rank the companies
+- CASE to label VHR as cheap or expensive against its target price
+- UNION ALL to put company events and press releases in one list
+- WITH (a CTE) to build a small VHR vs peers scorecard
+- A check to see if any lease types were missing
 
 ## What I found
 
-- **Steady growth.** VHR revenue grew about 8% every year, from R30.2bn (2021) to R41.1bn (2025). EPS rose from 2.68 to 3.98.
-- **Thin margins, strong returns.** VHR's EBITDA margin is about 10%, below the peer average of 15%. Its ROE of 18% is above the peer average of 14.4% because it turns over a lot of stock and uses more debt.
-- **More debt than peers.** Debt/Equity is 0.93 against a peer average of 0.60. Net debt is about 1.6x EBITDA, which is manageable.
-- **Good cash conversion.** Operating cash flow is about 1.4 to 1.8 times net income every year, and free cash flow is positive.
-- **Gauteng-heavy footprint.** 36 of 140 stores are in Gauteng, and most revenue comes from standalone stores.
-- **Clean lease data.** No missing lease types (109 leased, 31 owned).
-- **Q4 seasonality.** December 2025 was the biggest month (about R4.1bn).
-- **Valuation gap.** Consensus says **Hold**, but the scenario valuation model says **BUY**, with a 2025 target of R50.21 against a share price of R44.43 (about 13% upside).
+- VHR's sales grew by about 8% every year, from R30.2bn in 2021 to R41.1bn in 2025.
+- Its EBITDA margin is around 10%, which is lower than the 15% average of the others. But its return on equity is 18%, which is higher than their 14.4%. It sells a lot of stock at low prices and uses more debt.
+- It has more debt than the others (debt to equity of 0.93 vs 0.60), but net debt is only about 1.6 times EBITDA, so it looks manageable.
+- Cash flow is good. Operating cash flow is higher than profit every year.
+- Gauteng has the most stores (36 out of 140), and most sales come from standalone stores.
+- No lease types were missing. 109 stores are leased and 31 are owned.
+- December is the biggest month for sales.
+- The market says Hold, but the valuation model says Buy, with a target of R50.21 against a share price of R44.43.

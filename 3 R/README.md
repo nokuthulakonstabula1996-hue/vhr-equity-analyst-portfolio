@@ -1,49 +1,47 @@
-# 03 · R: Return, risk and beta analysis
+# 3 R: Returns, Risk and Beta
 
-> **Data note:** All data is fictional classroom content from *The Expanded Equity Analyst Skillset* course. It does not describe any real company.
+The data used here was made up for the course.
 
-## What this section does
+In this part I used R to look at VHR's daily share prices from 2021 to 2025. I wanted to know how much the share made, how much it moved around, and how closely it follows the market. Then I compared it with the other four companies.
 
-[`VHRReturnsAnalysis.R`](VHRReturnsAnalysis.R) uses daily share prices (2021 to 2025) to measure VHR's return, risk and market sensitivity, then compares it with four peers.
+Everything is in one script, VHRReturnsAnalysis.R. It:
 
-| Step | Technique |
-|---|---|
-| Load and check data | `DBI` and `RSQLite`, type conversion, `stopifnot()` checks |
-| Return and risk | Total return, CAGR, annualised volatility, maximum drawdown |
-| Beta two ways | Covariance/variance formula and `lm()` regression (they match) |
-| Hypothesis test | `t.test()`: is the average daily return different from zero? |
-| Cost of equity | CAPM with the assumed beta vs the historical beta |
-| Rolling beta | 1-year rolling window, to see if risk changes over time |
-| Peer comparison | `dplyr` `group_by()` and `summarise()` across 5 companies |
-| Charts | `ggplot2`: price, beta scatter, rolling beta, risk vs return |
+- loads the share prices from the database and checks them
+- works out total return, yearly growth, volatility and the biggest drop
+- works out beta in two ways (a formula and a regression) to show they give the same answer
+- tests if the average daily return is really different from zero
+- works out the cost of equity with the beta the valuation uses and with the beta from the share price history
+- looks at how beta changed over time, one year at a time
+- compares all five companies
+- saves four charts in the Outputs folder
 
 ## How to run it
 
-1. Open `VHRReturnsAnalysis.R` in **RStudio**.
-2. Go to *Session > Set Working Directory > To Source File Location*.
-3. Click **Source**. Missing packages install automatically.
+1. Open VHRReturnsAnalysis.R in RStudio.
+2. Click Session, then Set Working Directory, then To Source File Location.
+3. Click Source. If any packages are missing, the script installs them.
 
-## Key results (VHR)
+## Results for VHR
 
-| Metric | Value |
+| | |
 |---|---|
-| 5-year price return | 27.0% (CAGR 4.9%) |
-| Annualised volatility | 17.5% |
-| Maximum drawdown | -25.7% |
-| Historical beta (regression) | **0.54** (R² = 0.12, p < 0.001) |
-| Beta assumed in valuation model | 0.98 |
-| Cost of equity: assumed beta | 14.6% |
-| Cost of equity: historical beta | **12.0%** |
-| Sharpe ratio | -0.14 (return below the 8.75% risk-free rate) |
+| Price return over 5 years | 27% (about 4.9% a year) |
+| Volatility | 17.5% a year |
+| Biggest drop from a high | 25.7% |
+| Beta from share price history | 0.54 |
+| Beta used in the valuation | 0.98 |
+| Cost of equity with the valuation beta | 14.6% |
+| Cost of equity with the history beta | 12.0% |
+| Sharpe ratio | Negative (-0.14), because it returned less than the 8.75% risk free rate |
 
-![Beta scatter](Outputs/VHRBetaScatter.png)
-![Rolling beta](Outputs/VHRRollingBeta.png)
-![Risk vs return](Outputs/PeerRiskReturn.png)
+![Beta chart](Outputs/VHRBetaScatter.png)
+![Beta over time](Outputs/VHRRollingBeta.png)
+![Risk and return](Outputs/PeerRiskReturn.png)
 
 ## What I found
 
-- **VHR is less sensitive to the market than the valuation model assumes.** Its historical beta (0.54) is about half the assumed 0.98, and the rolling beta never went above about 0.7. Using the historical beta would cut the cost of equity from 14.6% to 12.0%, which would *raise* the valuation.
-- **The market explains only about 12% of VHR's daily moves** (R² = 0.12). Most of its risk is company-specific.
-- **The average daily return is not statistically different from zero** (p = 0.42). Five years of returns aren't enough to prove VHR beats cash.
-- **Return lagged the risk-free rate**, so the Sharpe ratio is negative. Among peers, only USL and SMT had positive Sharpe ratios.
-- **Caution:** beta is an estimate from past data. I treat it as evidence to inform judgement, not as a replacement for the valuation assumption.
+- VHR doesn't move with the market as much as the valuation thinks. Its beta from the price history is 0.54, about half of the 0.98 used in the valuation, and it never went above about 0.7 in any year. If you use the lower beta, the cost of equity drops from 14.6% to 12%, and that would push the value of the share up.
+- The market only explains about 12% of VHR's daily moves. Most of the movement comes from things specific to VHR.
+- Over five years, the average daily return is not clearly different from zero, so I can't say for sure that VHR did better than keeping money in the bank.
+- VHR made less than the risk free rate, so its Sharpe ratio is negative. Only USL and SMT had positive ones.
+- Beta is only an estimate from the past. I used it to help my thinking, not to replace the number in the valuation.
