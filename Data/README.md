@@ -2,10 +2,7 @@
 
 All the data in this folder was made up for The Expanded Equity Analyst Skillset course. The companies, share prices, financials, stores and press releases are not real.
 
-There are two files:
-
-- **VHRPeers.db** is a SQLite database with five South African retailers (MRG, VHR, USL, PLC and SMT) from 2021 to 2025.
-- **VHRPressReleases.html** is a small web page with three VHR press releases. I used it in the Python section.
+VHRPeers.db is a SQLite database with five South African retailers (MRG, VHR, USL, PLC and SMT) from 2021 to 2025.
 
 ## What is in the database
 
