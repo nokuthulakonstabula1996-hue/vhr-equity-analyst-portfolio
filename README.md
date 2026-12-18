@@ -16,7 +16,7 @@ My answer is that I lean towards Buy, but I'm not very confident about it. The s
 
 | Folder | What I did |
 |---|---|
-| [1 Excel](1%20Excel) | Cleaned the financial data and built a VHR dashboard with pivot tables |
+| [1 Excel](1%20Excel) | Built a VHR dashboard with pivot tables and charts |
 | [2 SQL](2%20SQL) | Wrote 15 queries to look at growth, stores, stock, valuation and ESG |
 | [3 R](3%20R) | Worked out returns, risk and beta from daily share prices, with charts |
 | [4 Python](4%20Python) | Read the press releases from a web page, worked out ratios and total return |
