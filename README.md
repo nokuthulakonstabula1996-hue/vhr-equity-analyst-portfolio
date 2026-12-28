@@ -27,7 +27,7 @@ This is my portfolio from The Expanded Equity Analyst Skillset course (2026). I 
 
 ## What I found
 
-VHR sells a lot of everyday goods at low prices. Its sales grow steadily and it earns a good return on equity, but its margins are thin and it has more debt than the others. The market says Hold and the course valuation model says Buy. The share is about 13% below the target price, and it moves less with the market than the valuation assumes, so I lean towards Buy. The thin margins and the debt are why I'm not more confident.
+VHR sells a lot of everyday goods at low prices. Its sales grow steadily and it earns a good return on equity, but its margins are thin and it has more debt than the others. The market says Hold and the course valuation model says Buy. The target price is about 13% above the share price, and the share moves less with the market than the valuation assumes, so I lean towards Buy. The thin margins and the debt are why I'm not more confident.
 
 ![Beta chart](3%20R/Outputs/VHRBetaScatter.png)
 
@@ -50,4 +50,4 @@ For R, open "3 R/VHRReturnsAnalysis.R" in RStudio, set the working directory to 
 
 ## About me
 
-Thuli, an aspiring equity analyst building data skills for investment research.
+Nokuthula Konstabula, an aspiring equity analyst building data skills for investment research.

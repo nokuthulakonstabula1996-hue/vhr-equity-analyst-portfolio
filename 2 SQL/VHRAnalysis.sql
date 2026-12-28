@@ -1,7 +1,7 @@
 -- =============================================================================
 -- VHR (ValueHub Retail) equity analysis in SQL
 -- Database : Data/VHRPeers.db  (SQLite, fictional classroom data)
--- Author   : Thuli
+-- Author   : Nokuthula Konstabula
 --
 -- Notes
 --   * Every column in this database is stored as TEXT, so numbers are CAST to

@@ -1,6 +1,6 @@
 # =============================================================================
 # VHR (ValueHub Retail): return, risk and beta analysis in R
-# Author : Thuli
+# Author : Nokuthula Konstabula
 # Data   : Data/VHRPeers.db (fictional classroom data, not a real company)
 #
 # Questions answered
