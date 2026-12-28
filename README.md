@@ -50,4 +50,4 @@ For R, open "3 R/VHRReturnsAnalysis.R" in RStudio, set the working directory to 
 
 ## About me
 
-Nokuthula Konstabula, an aspiring equity analyst building data skills for investment research.
+Nokuthula Konstabula, Trainee Equity Analyst and Master of Finance student at the University of Johannesburg. I am building my data skills for investment research.
